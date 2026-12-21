@@ -16,11 +16,11 @@ const IMAGES = {
 // =====================================================================
 const CARD_STYLES = `
   :host {
-    display: flex;
-    justify-content: center;
+    display: block;
     box-sizing: border-box;
     width: 100%;
     height: 100%;
+    min-height: 0;
   }
 
   .vacuum-card {
@@ -28,18 +28,20 @@ const CARD_STYLES = `
     box-sizing: border-box;
     width: 100%;
     height: 100%;
-    min-height: 300px;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
     background: var(--ha-card-background, var(--card-background-color, #1c1c1c));
     border: 1px solid var(--ha-card-border-color, var(--divider-color, rgba(255, 255, 255, 0.08)));
     border-radius: var(--ha-card-border-radius, 12px);
     box-shadow: var(--ha-card-box-shadow, none);
-    padding: 16px 14px 12px;
+    padding: clamp(10px, 6.4cqi, 22px) clamp(8px, 5.6cqi, 18px) clamp(8px, 4.8cqi, 16px);
     display: flex;
     flex-direction: column;
     align-items: center;
     color: #e6e6e6;
     text-align: center;
     position: relative;
+    overflow: hidden;
     user-select: none;
     cursor: pointer;
     transition: background 0.3s ease, border-color 0.3s ease;
@@ -52,15 +54,17 @@ const CARD_STYLES = `
     align-items: center;
     justify-content: center;
     text-align: center;
-    min-height: 48px;
-    padding-bottom: 8px;
+    min-height: clamp(36px, 19.3cqi, 64px);
+    padding-bottom: clamp(4px, 3.2cqi, 12px);
     box-sizing: border-box;
     width: 100%;
     z-index: 2;
   }
 
   .v {
-    flex: 1;
+    flex: 1 1 0;
+    min-height: 0;
+    container-type: size;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -69,31 +73,37 @@ const CARD_STYLES = `
   }
 
   .e {
-    max-width: 190px;
-    max-height: 170px;
+    max-width: 86%;
+    max-height: 82%;
+    width: auto;
+    height: auto;
     object-fit: contain;
   }
 
   .m {
-    font-size: 13.5px;
+    font-size: clamp(11px, 6.2cqi, 17px);
     font-weight: 500;
-    line-height: 1.35;
-    margin: 6px auto 0;
-    padding: 0 8px;
+    line-height: 1.3;
+    margin: clamp(3px, 2.4cqi, 8px) auto 0;
+    padding: 0 clamp(4px, 3.2cqi, 10px);
     color: #e6e6e6;
     text-align: center;
     width: 100%;
     box-sizing: border-box;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .b {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: clamp(9.5px, 5.05cqi, 14px);
     font-weight: 700;
-    padding: 3px 12px;
-    border-radius: 8px;
+    padding: clamp(2px, 1.4cqi, 5px) clamp(8px, 5.5cqi, 16px);
+    border-radius: clamp(6px, 3.2cqi, 10px);
     background: #3a1f1f;
     color: #f09595;
     letter-spacing: 0.5px;
@@ -105,19 +115,25 @@ const CARD_STYLES = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    margin: 6px auto 0;
-    padding: 3px 12px;
+    gap: clamp(3px, 2.2cqi, 7px);
+    margin: clamp(3px, 2.4cqi, 8px) auto 0;
+    padding: clamp(2px, 1.4cqi, 5px) clamp(8px, 5.5cqi, 16px);
     border-radius: 9999px;
     background: rgba(240, 149, 149, 0.12);
     border: 1px solid rgba(240, 149, 149, 0.35);
     color: #f09595;
-    font-size: 11px;
+    font-size: clamp(9.5px, 5.05cqi, 14px);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
     user-select: none;
     z-index: 10;
+  }
+
+  .resolve-btn svg {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
   }
 
   .resolve-btn:hover {
@@ -130,14 +146,20 @@ const CARD_STYLES = `
   .k {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
+    gap: clamp(4px, 2.7cqi, 8px);
+    font-size: clamp(10px, 5.5cqi, 16px);
     font-weight: 500;
-    padding: 4px 12px;
+    padding: clamp(3px, 1.8cqi, 6px) clamp(8px, 5.5cqi, 16px);
     border-radius: 999px;
     background: #333333;
     color: #e6e6e6;
     transition: background 0.2s ease, transform 0.1s ease;
+  }
+
+  .k svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
   }
 
   .k:hover {
@@ -147,11 +169,17 @@ const CARD_STYLES = `
 
   .returning-wrap {
     position: relative;
-    width: 150px;
-    height: 150px;
+    width: clamp(90px, 71cqmin, 240px);
+    height: clamp(90px, 71cqmin, 240px);
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .returning-wrap img {
+    width: 82.7%;
+    height: auto;
+    object-fit: contain;
   }
 
   .arrow-down {
@@ -159,19 +187,27 @@ const CARD_STYLES = `
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-top: 9px solid #cfcfcf;
+    border-left: clamp(5px, 3.8cqmin, 12px) solid transparent;
+    border-right: clamp(5px, 3.8cqmin, 12px) solid transparent;
+    border-top: clamp(6px, 4.3cqmin, 14px) solid #cfcfcf;
   }
 
   .dock-img {
-    max-width: 175px;
-    max-height: 165px;
+    max-width: 80%;
+    max-height: 75%;
+    width: auto;
+    height: auto;
     object-fit: contain;
     filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
   }
 
-    .vacuum-visual-sweep {
+  .robot-paused {
+    width: clamp(76px, 59cqmin, 200px);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .vacuum-visual-sweep {
     position: relative;
     width: 100%;
     height: 100%;
@@ -193,21 +229,40 @@ const CARD_STYLES = `
 
   .sweep-robot-wrap {
     position: relative;
-    width: 124px;
-    height: 124px;
+    width: clamp(76px, 59cqmin, 200px);
+    height: clamp(76px, 59cqmin, 200px);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 2;
   }
 
+  .sweep-robot-wrap .mops-svg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .sweep-robot-wrap img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 3;
+  }
+
   .sweep-robot-wrap::before {
     content: "";
     position: absolute;
-    top: 2px;
-    left: 2px;
-    right: 2px;
-    bottom: 2px;
+    top: 1.6%;
+    left: 1.6%;
+    right: 1.6%;
+    bottom: 1.6%;
     border-radius: 50%;
     background: #161616;
     z-index: -1;
@@ -221,13 +276,13 @@ const CARD_STYLES = `
 
   @keyframes cleanDynamic {
     0% { transform: rotate(0deg) translateY(0); }
-    9% { transform: rotate(0deg) translateY(-14px); }
+    9% { transform: rotate(0deg) translateY(-11%); }
     18% { transform: rotate(0deg) translateY(0); }
     26% { transform: rotate(-22deg) translateY(0); }
-    36% { transform: rotate(-22deg) translateY(-14px); }
+    36% { transform: rotate(-22deg) translateY(-11%); }
     46% { transform: rotate(-22deg) translateY(0); }
     58% { transform: rotate(22deg) translateY(0); }
-    68% { transform: rotate(22deg) translateY(-14px); }
+    68% { transform: rotate(22deg) translateY(-11%); }
     78% { transform: rotate(22deg) translateY(0); }
     90%, 100% { transform: rotate(0deg) translateY(0); }
   }
@@ -236,18 +291,18 @@ const CARD_STYLES = `
   .room-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px 10px;
+    gap: clamp(3px, 2.2cqi, 7px);
+    padding: clamp(2px, 1.4cqi, 5px) clamp(7px, 4.6cqi, 14px);
     border-radius: 9999px;
     background: rgba(56, 189, 248, 0.08);
     border: 1px solid rgba(56, 189, 248, 0.2);
-    font-size: 11px;
+    font-size: clamp(9.5px, 5.05cqi, 14px);
     font-weight: 500;
     color: #7dd3fc;
     letter-spacing: 0.2px;
     cursor: pointer;
     transition: all 0.2s ease;
-    margin-top: 2px;
+    margin-top: clamp(1px, 0.9cqi, 4px);
   }
 
   .room-badge:hover {
@@ -591,6 +646,7 @@ class DreameVacuumCard extends HTMLElement {
     this._hass = null;
     this._lastStateString = '';
     this._particleAnimationId = null;
+    this._canvasResizeObserver = null;
     this._latchedError = null;
     this._dismissedErrorKey = null;
   }
@@ -636,6 +692,10 @@ class DreameVacuumCard extends HTMLElement {
     if (this._particleAnimationId) {
       cancelAnimationFrame(this._particleAnimationId);
       this._particleAnimationId = null;
+    }
+    if (this._canvasResizeObserver) {
+      this._canvasResizeObserver.disconnect();
+      this._canvasResizeObserver = null;
     }
   }
 
@@ -1082,7 +1142,7 @@ class DreameVacuumCard extends HTMLElement {
       `;
       visualHtml = `
         <div class="returning-wrap">
-          <img src="${IMAGES.ROBOT_RETURNING}" alt="Robot in ritorno alla base" width="124" />
+          <img src="${IMAGES.ROBOT_RETURNING}" alt="Robot in ritorno alla base" />
           <div class="arrow-down"></div>
         </div>
       `;
@@ -1134,7 +1194,7 @@ class DreameVacuumCard extends HTMLElement {
         </span>
       `;
       visualHtml = `
-        <img src="${IMAGES.ROBOT_CLEANING}" alt="Robot in pausa" width="124" class="robot-paused" />
+        <img src="${IMAGES.ROBOT_CLEANING}" alt="Robot in pausa" class="robot-paused" />
       `;
     } else {
       let modeIconSvg = '';
@@ -1172,7 +1232,7 @@ class DreameVacuumCard extends HTMLElement {
           <canvas class="sweep-canvas" id="sweepCanvas"></canvas>
           <div class="sweep-robot-wrap robot-cleaning-pulse" id="sweepRobot">
             ${hasMop ? `
-              <svg class="mops-svg-layer" viewBox="0 0 124 124" style="position:absolute; top:0; left:0; width:124px; height:124px; overflow:visible; pointer-events:none; z-index:2;">
+              <svg class="mops-svg-layer" viewBox="0 0 124 124">
                 <defs>
                   <mask id="robotBodyMask">
                     <rect x="-60" y="-60" width="244" height="244" fill="white" />
@@ -1203,7 +1263,7 @@ class DreameVacuumCard extends HTMLElement {
                 </g>
               </svg>
             ` : ''}
-            <img src="${IMAGES.ROBOT_CLEANING}" alt="${cleaningMode.label}" width="124" style="position:relative; z-index:3;" />
+            <img src="${IMAGES.ROBOT_CLEANING}" alt="${cleaningMode.label}" />
           </div>
         </div>
       `;
@@ -1251,9 +1311,15 @@ class DreameVacuumCard extends HTMLElement {
 
     if (robotState === 'cleaning') {
       this._initCleaningAnimation(cleaningMode.icon);
-    } else if (this._particleAnimationId) {
-      cancelAnimationFrame(this._particleAnimationId);
-      this._particleAnimationId = null;
+    } else {
+      if (this._particleAnimationId) {
+        cancelAnimationFrame(this._particleAnimationId);
+        this._particleAnimationId = null;
+      }
+      if (this._canvasResizeObserver) {
+        this._canvasResizeObserver.disconnect();
+        this._canvasResizeObserver = null;
+      }
     }
   }
 
@@ -1261,6 +1327,10 @@ class DreameVacuumCard extends HTMLElement {
     if (this._particleAnimationId) {
       cancelAnimationFrame(this._particleAnimationId);
       this._particleAnimationId = null;
+    }
+    if (this._canvasResizeObserver) {
+      this._canvasResizeObserver.disconnect();
+      this._canvasResizeObserver = null;
     }
 
     const canvas = this.shadowRoot.getElementById('sweepCanvas');
@@ -1271,11 +1341,28 @@ class DreameVacuumCard extends HTMLElement {
     if (!canvas || !container || !robotElem) return;
 
     const ctx = canvas.getContext('2d');
-    const resize = () => {
-      canvas.width = container.clientWidth || 300;
-      canvas.height = container.clientHeight || 200;
+    let viewW = 300;
+    let viewH = 200;
+    let robotRadius = 58;
+
+    const updateMetrics = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      viewW = Math.max(1, container.clientWidth || 300);
+      viewH = Math.max(1, container.clientHeight || 200);
+      canvas.width = Math.round(viewW * dpr);
+      canvas.height = Math.round(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const baseHalf = (robotElem.offsetWidth || 124) / 2;
+      robotRadius = Math.max(18, baseHalf * 0.935);
     };
-    resize();
+    updateMetrics();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      this._canvasResizeObserver = new ResizeObserver(() => {
+        updateMetrics();
+      });
+      this._canvasResizeObserver.observe(container);
+    }
 
     const isSweep = (modeIcon === 'sweep' || modeIcon === 'both');
     const isMop = (modeIcon === 'mop' || modeIcon === 'both');
@@ -1283,7 +1370,6 @@ class DreameVacuumCard extends HTMLElement {
     const MAX_PARTICLES = 26;
     const SPEED_MULT = 0.14;
     const BASE_SIZE = 0.8;
-    const ROBOT_RADIUS = 58;
 
     const hues = [
       { r: 56, g: 189, b: 248 },
@@ -1303,17 +1389,16 @@ class DreameVacuumCard extends HTMLElement {
           angle = Math.random() < 0.5 ? Math.random() * 0.4 : Math.PI - Math.random() * 0.4;
         }
 
-        const W = canvas.width || 300;
-        const H = canvas.height || 200;
-        const spawnDist = ROBOT_RADIUS + 18 + Math.random() * 65;
+        const scale = robotRadius / 58;
+        const spawnDist = robotRadius + (18 + Math.random() * 65) * scale;
 
-        this.x = W / 2 + Math.cos(angle) * spawnDist;
-        this.y = H / 2 + Math.sin(angle) * spawnDist;
+        this.x = viewW / 2 + Math.cos(angle) * spawnDist;
+        this.y = viewH / 2 + Math.sin(angle) * spawnDist;
         this.px = this.x;
         this.py = this.y;
 
-        this.size = BASE_SIZE * (0.8 + Math.random() * 0.4);
-        this.speed = (0.35 + Math.random() * 0.35) * SPEED_MULT;
+        this.size = BASE_SIZE * Math.max(0.65, scale) * (0.8 + Math.random() * 0.4);
+        this.speed = (0.35 + Math.random() * 0.35) * SPEED_MULT * Math.max(0.65, scale);
         this.alpha = 0.05 + Math.random() * 0.15;
         this.maxAlpha = 0.70 + Math.random() * 0.25;
         this.color = hues[Math.floor(Math.random() * hues.length)];
@@ -1324,18 +1409,19 @@ class DreameVacuumCard extends HTMLElement {
         this.px = this.x;
         this.py = this.y;
 
-        const suctionTarget = { x: rc.x, y: rc.y - 12 };
+        const scale = robotRadius / 58;
+        const suctionTarget = { x: rc.x, y: rc.y - 12 * scale };
         const dx = suctionTarget.x - this.x;
         const dy = suctionTarget.y - this.y;
         const distToCenter = Math.sqrt((rc.x - this.x) ** 2 + (rc.y - this.y) ** 2);
         const distToSuction = Math.sqrt(dx * dx + dy * dy);
 
-        if (distToCenter <= ROBOT_RADIUS + 2) {
+        if (distToCenter <= robotRadius + 2 * scale) {
           this.reset();
           return;
         }
 
-        const accel = 0.9 + Math.min(1.8, (45 / Math.max(10, distToCenter - ROBOT_RADIUS)));
+        const accel = 0.9 + Math.min(1.8, ((45 * scale) / Math.max(10 * scale, distToCenter - robotRadius)));
         const vx = (dx / Math.max(1, distToSuction)) * this.speed * accel;
         const vy = (dy / Math.max(1, distToSuction)) * this.speed * accel;
 
@@ -1343,11 +1429,12 @@ class DreameVacuumCard extends HTMLElement {
         this.y += vy;
         this.life++;
 
-        const margin = distToCenter - ROBOT_RADIUS;
-        if (margin > 12) {
+        const margin = distToCenter - robotRadius;
+        const fadeSpan = Math.max(6, 12 * scale);
+        if (margin > fadeSpan) {
           this.alpha = Math.min(this.maxAlpha, this.alpha + 0.02);
         } else {
-          this.alpha = Math.max(0, this.alpha * (margin / 12));
+          this.alpha = Math.max(0, this.alpha * (margin / fadeSpan));
         }
 
         if (this.alpha <= 0 || this.life > this.maxLife) {
@@ -1356,7 +1443,7 @@ class DreameVacuumCard extends HTMLElement {
       }
       draw(rc) {
         const dist = Math.sqrt((rc.x - this.x) ** 2 + (rc.y - this.y) ** 2);
-        if (dist <= ROBOT_RADIUS) return;
+        if (dist <= robotRadius) return;
 
         ctx.save();
         ctx.globalAlpha = this.alpha;
@@ -1383,9 +1470,13 @@ class DreameVacuumCard extends HTMLElement {
     const animate = () => {
       if (!this.isConnected || !this.shadowRoot.contains(canvas)) {
         this._particleAnimationId = null;
+        if (this._canvasResizeObserver) {
+          this._canvasResizeObserver.disconnect();
+          this._canvasResizeObserver = null;
+        }
         return;
       }
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, viewW, viewH);
 
       const contRect = container.getBoundingClientRect();
       const robotRect = robotElem.getBoundingClientRect();
